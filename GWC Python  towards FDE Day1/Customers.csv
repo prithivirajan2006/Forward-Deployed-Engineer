@@ -1,0 +1,12 @@
+
+CustomerID,Name,Email,Age,City
+101,Arun,arun@gmail.com,25,Chennai
+102,Divya,divya@gmail.com,30,Bangalore
+103,Ravi,invalid_email,22,Hyderabad
+104,Priya,priya@gmail.com,abc,Coimbatore
+105,Kumar,,28,Chennai
+106,Meena,meena@gmail.com,35,Mysore
+107,John,john@gmail.com,17,Delhi
+108,Sara,sara@gmail.com,27,Mumbai
+109,Anu,anu@gmail.com,26,Chennai
+110,Rahul,rahul@gmail.com,40,

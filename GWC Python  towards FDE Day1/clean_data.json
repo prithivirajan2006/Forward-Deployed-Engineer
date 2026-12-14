@@ -1,0 +1,37 @@
+[
+    {
+        "CustomerID": "101",
+        "Name": "Arun",
+        "Email": "arun@gmail.com",
+        "Age": 25,
+        "City": "Chennai"
+    },
+    {
+        "CustomerID": "102",
+        "Name": "Divya",
+        "Email": "divya@gmail.com",
+        "Age": 30,
+        "City": "Bangalore"
+    },
+    {
+        "CustomerID": "106",
+        "Name": "Meena",
+        "Email": "meena@gmail.com",
+        "Age": 35,
+        "City": "Mysore"
+    },
+    {
+        "CustomerID": "108",
+        "Name": "Sara",
+        "Email": "sara@gmail.com",
+        "Age": 27,
+        "City": "Mumbai"
+    },
+    {
+        "CustomerID": "109",
+        "Name": "Anu",
+        "Email": "anu@gmail.com",
+        "Age": 26,
+        "City": "Chennai"
+    }
+]
