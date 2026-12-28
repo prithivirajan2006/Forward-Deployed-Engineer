@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="CALK Computational Studio — High-precision full-stack calculator with Graphing, Calculus, Equation Solver, Matrices, Statistics, Complex Math, Programmer, Unit Converter, and Finance." />
+  <title>CALK — Computational Studio</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2312090b'/%3E%3Crect x='6' y='6' width='20' height='7' rx='2' fill='%23ef4444'/%3E%3Ccircle cx='9' cy='18' r='2' fill='%23fce7f3'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23fce7f3'/%3E%3Ccircle cx='23' cy='18' r='2' fill='%23fb7185'/%3E%3Ccircle cx='9' cy='24' r='2' fill='%23fce7f3'/%3E%3Ccircle cx='16' cy='24' r='2' fill='%23fce7f3'/%3E%3Crect x='21' y='22' width='4' height='4' rx='1' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.8" />
+            <rect x="6" y="6" width="16" height="5" rx="1.5" fill="var(--accent)" />
+            <circle cx="8.5" cy="15.5" r="1.6" fill="currentColor" />
+            <circle cx="14" cy="15.5" r="1.6" fill="currentColor" />
+            <circle cx="19.5" cy="15.5" r="1.6" fill="var(--teal)" />
+            <circle cx="8.5" cy="20.5" r="1.6" fill="currentColor" />
+            <circle cx="14" cy="20.5" r="1.6" fill="currentColor" />
+            <rect x="17.8" y="18.8" width="3.4" height="3.4" rx="0.9" fill="var(--accent)" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">CALK</span>
+          <span class="brand-sub">Computational Studio</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Calculator Studios">
+        <button class="mode-tab active" role="tab" aria-selected="true" data-mode="standard">Standard</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="scientific">Scientific</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="graph">Graph</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="solver">Math Lab</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="programmer">Prog</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="converter">Tools</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="theme-swatches" role="group" aria-label="Theme">
+          <button class="swatch swatch-dark active" data-theme-pick="dark" type="button" title="Crimson Dark"></button>
+          <button class="swatch swatch-emerald" data-theme-pick="emerald" type="button" title="Midnight Emerald"></button>
+          <button class="swatch swatch-light" data-theme-pick="light" type="button" title="Scarlet Light"></button>
+        </div>
+        <button id="btn-sound" class="icon-btn" type="button" title="Toggle key click sound"
+          aria-label="Toggle key sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+        </button>
+        <button id="btn-diagnostics" class="icon-btn" type="button" title="Diagnostics & shortcuts (?)"
+          aria-label="Open diagnostics">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+        </button>
+        <button id="btn-history-toggle" class="icon-btn history-toggle-btn" type="button" title="Toggle history"
+          aria-label="Toggle history">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l4 2" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="calc-card glass-panel" aria-label="Calculator Workspace">
+
+        <!-- 1. STANDARD & SCIENTIFIC VIEW -->
+        <div id="view-expr" class="calc-view">
+          <div class="display-well" id="display-well">
+            <div class="display-meta">
+              <div class="meta-chips">
+                <button id="chip-angle" class="chip chip-btn hidden" type="button"
+                  title="Switch DEG / RAD / GRAD">DEG</button>
+                <span id="chip-2nd" class="chip chip-accent hidden">2nd</span>
+                <span id="chip-mem" class="chip chip-teal hidden">M: <strong id="chip-mem-val">0</strong></span>
+                <span id="chip-paren" class="chip chip-warn hidden"></span>
+                <span id="chip-ans" class="chip chip-muted hidden">ANS</span>
+              </div>
+              <div class="display-actions">
+                <button id="btn-copy" class="mini-btn" type="button" title="Copy result">Copy</button>
+              </div>
+            </div>
+            <div id="expr-display" class="expr-line" aria-label="Expression">&nbsp;</div>
+            <div class="result-row">
+              <div id="result-display" class="result-line" role="status" aria-live="polite">0</div>
+            </div>
+            <div class="preview-row">
+              <span id="error-banner" class="error-text hidden" role="alert"></span>
+              <span id="preview-display" class="preview-text"></span>
+            </div>
+          </div>
+
+          <div class="memory-bar" aria-label="Memory controls">
+            <button class="mem-btn" data-mem="MC" type="button">MC</button>
+            <button class="mem-btn" data-mem="MR" type="button">MR</button>
+            <button class="mem-btn" data-mem="M+" type="button">M+</button>
+            <button class="mem-btn" data-mem="M-" type="button">M−</button>
+            <button class="mem-btn" data-mem="MS" type="button">MS</button>
+            <span class="mem-divider" aria-hidden="true"></span>
+            <label class="prec-control" title="Decimal display precision">
+              <span>PREC</span>
+              <select id="select-precision" aria-label="Display precision">
+                <option value="8">8</option>
+                <option value="12">12</option>
+                <option value="15" selected>15</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="const-strip" class="const-strip hidden" aria-label="Physical and math constants">
+            <span class="strip-label">CONST</span>
+            <button class="const-chip" data-insert="pi" type="button" title="Pi">π</button>
+            <button class="const-chip" data-insert="tau" type="button" title="Tau (2π)">τ</button>
+            <button class="const-chip" data-insert="phi" type="button" title="Golden Ratio">φ</button>
+            <button class="const-chip" data-insert="e" type="button" title="Euler's Number">e</button>
+            <button class="const-chip" data-insert="c0" type="button" title="Speed of light (m/s)">c₀</button>
+            <button class="const-chip" data-insert="g0" type="button" title="Standard gravity (m/s²)">g₀</button>
+            <button class="const-chip" data-insert="na" type="button" title="Avogadro constant">Nₐ</button>
+            <button class="const-chip" data-insert="kb" type="button" title="Boltzmann constant">k_B</button>
+            <button class="const-chip" data-insert="hp" type="button" title="Planck constant">h</button>
+            <button class="const-chip" data-insert="gcd(" type="button" title="Greatest common divisor">gcd</button>
+            <button class="const-chip" data-insert="lcm(" type="button" title="Least common multiple">lcm</button>
+            <button class="const-chip" data-insert="hypot(" type="button" title="Hypotenuse √(a²+b²)">hypot</button>
+          </div>
+
+          <div id="sci-pad" class="sci-pad hidden" aria-label="Scientific functions">
+            <button class="key key-fn key-toggle" data-action="second" id="btn-2nd" type="button">2nd</button>
+            <button class="key key-fn" data-action="angle" id="btn-angle-key" type="button">DEG</button>
+            <button class="key key-fn" data-insert="sin(" data-alt-insert="asin(" data-label="sin"
+              data-alt-label="sin⁻¹" type="button">sin</button>
+            <button class="key key-fn" data-insert="cos(" data-alt-insert="acos(" data-label="cos"
+              data-alt-label="cos⁻¹" type="button">cos</button>
+            <button class="key key-fn" data-insert="tan(" data-alt-insert="atan(" data-label="tan"
+              data-alt-label="tan⁻¹" type="button">tan</button>
+
+            <button class="key key-fn" data-insert="sinh(" data-alt-insert="asinh(" data-label="sinh"
+              data-alt-label="sinh⁻¹" type="button">sinh</button>
+            <button class="key key-fn" data-insert="cosh(" data-alt-insert="acosh(" data-label="cosh"
+              data-alt-label="cosh⁻¹" type="button">cosh</button>
+            <button class="key key-fn" data-insert="tanh(" data-alt-insert="atanh(" data-label="tanh"
+              data-alt-label="tanh⁻¹" type="button">tanh</button>
+            <button class="key key-fn" data-insert="ln(" data-alt-insert="exp(" data-label="ln" data-alt-label="eˣ"
+              type="button">ln</button>
+            <button class="key key-fn" data-insert="log(" data-alt-insert="10^(" data-label="log" data-alt-label="10ˣ"
+              type="button">log</button>
+
+            <button class="key key-fn" data-insert="^" data-alt-insert="log2(" data-label="xʸ" data-alt-label="log₂"
+              type="button">xʸ</button>
+            <button class="key key-fn" data-insert="sqrt(" data-alt-insert="cbrt(" data-label="√x" data-alt-label="∛x"
+              type="button">√x</button>
+            <button class="key key-fn" data-insert="!" data-alt-insert="abs(" data-label="x!" data-alt-label="|x|"
+              type="button">x!</button>
+            <button class="key key-fn" data-insert="(" data-label="(" data-alt-label="(" type="button">(</button>
+            <button class="key key-fn" data-insert=")" data-label=")" data-alt-label=")" type="button">)</button>
+
+            <button class="key key-fn" data-insert="pi" data-alt-insert="floor(" data-label="π" data-alt-label="⌊x⌋"
+              type="button">π</button>
+            <button class="key key-fn" data-insert="e" data-alt-insert="ceil(" data-label="e" data-alt-label="⌈x⌉"
+              type="button">e</button>
+            <button class="key key-fn" data-insert=" mod " data-alt-insert="ncr(" data-label="mod" data-alt-label="nCr"
+              type="button">mod</button>
+            <button class="key key-fn" data-insert="ans" data-alt-insert="npr(" data-label="ANS" data-alt-label="nPr"
+              type="button">ANS</button>
+            <button class="key key-fn" data-insert="e+" data-alt-insert="round(" data-label="EE" data-alt-label="rnd"
+              type="button">EE</button>
+          </div>
+
+          <div class="keypad" aria-label="Numeric and operator keypad">
+            <button class="key key-util" data-action="percent" type="button">%</button>
+            <button class="key key-util" data-action="ce" type="button">CE</button>
+            <button class="key key-util key-danger" data-action="ac" type="button">AC</button>
+            <button class="key key-util" data-action="backspace" aria-label="Backspace" type="button">⌫</button>
+
+            <button class="key key-util" data-action="recip" type="button">1/x</button>
+            <button class="key key-util" data-action="square" type="button">x²</button>
+            <button class="key key-util" data-action="sqrt" type="button">√x</button>
+            <button class="key key-op" data-op="/" aria-label="Divide" type="button">÷</button>
+
+            <button class="key key-num" data-digit="7" type="button">7</button>
+            <button class="key key-num" data-digit="8" type="button">8</button>
+            <button class="key key-num" data-digit="9" type="button">9</button>
+            <button class="key key-op" data-op="*" aria-label="Multiply" type="button">×</button>
+
+            <button class="key key-num" data-digit="4" type="button">4</button>
+            <button class="key key-num" data-digit="5" type="button">5</button>
+            <button class="key key-num" data-digit="6" type="button">6</button>
+            <button class="key key-op" data-op="-" aria-label="Subtract" type="button">−</button>
+
+            <button class="key key-num" data-digit="1" type="button">1</button>
+            <button class="key key-num" data-digit="2" type="button">2</button>
+            <button class="key key-num" data-digit="3" type="button">3</button>
+            <button class="key key-op" data-op="+" aria-label="Add" type="button">+</button>
+
+            <button class="key key-num" data-action="negate" aria-label="Toggle sign" type="button">±</button>
+            <button class="key key-num" data-digit="0" type="button">0</button>
+            <button class="key key-num" data-action="decimal" type="button">.</button>
+            <button class="key key-eq" data-action="equals" aria-label="Equals" type="button">=</button>
+          </div>
+        </div>
+
+        <!-- 2. INTERACTIVE FUNCTION GRAPHER -->
+        <div id="view-graph" class="calc-view hidden">
+          <div class="graph-toolbar">
+            <div class="graph-presets">
+              <button class="chip-select" data-gpreset="waves" type="button">Waves</button>
+              <button class="chip-select" data-gpreset="poly" type="button">Cubic</button>
+              <button class="chip-select" data-gpreset="decay" type="button">Damped</button>
+              <button class="chip-select" data-gpreset="asym" type="button">Asymptote</button>
+            </div>
+            <div class="graph-zoom-btns">
+              <button class="mini-btn" id="graph-zoom-in" type="button" title="Zoom In">＋</button>
+              <button class="mini-btn" id="graph-zoom-out" type="button" title="Zoom Out">－</button>
+              <button class="mini-btn" id="graph-reset" type="button" title="Reset View">Reset</button>
+            </div>
+          </div>
+
+          <div class="graph-canvas-wrap">
+            <canvas id="graph-canvas" width="720" height="360"></canvas>
+            <div id="graph-tooltip" class="graph-tooltip hidden"></div>
+          </div>
+
+          <div class="curve-inputs">
+            <div class="curve-row">
+              <span class="curve-dot" style="background:#ef4444"></span>
+              <span class="curve-fn">f(x)=</span>
+              <input id="graph-eq-1" type="text" value="sin(x)" placeholder="e.g. sin(x)" />
+            </div>
+            <div class="curve-row">
+              <span class="curve-dot" style="background:#fb923c"></span>
+              <span class="curve-fn">g(x)=</span>
+              <input id="graph-eq-2" type="text" value="0.5*cos(2x)" placeholder="optional" />
+            </div>
+            <div class="curve-row">
+              <span class="curve-dot" style="background:#f472b6"></span>
+              <span class="curve-fn">h(x)=</span>
+              <input id="graph-eq-3" type="text" value="" placeholder="e.g. x^2/10 - 1" />
+            </div>
+          </div>
+
+          <div class="graph-controls-row">
+            <label class="inline-field"><span>x min</span><input id="graph-xmin" type="number" step="1"
+                value="-10" /></label>
+            <label class="inline-field"><span>x max</span><input id="graph-xmax" type="number" step="1"
+                value="10" /></label>
+            <label class="inline-field"><span>Mode</span>
+              <select id="graph-angle">
+                <option value="RAD" selected>RAD</option>
+                <option value="DEG">DEG</option>
+              </select>
+            </label>
+            <button id="btn-plot" class="btn-primary" type="button">Plot</button>
+          </div>
+          <div id="graph-insights" class="graph-insights"></div>
+          <div id="graph-error" class="error-text hidden"></div>
+        </div>
+
+        <!-- 3. MATH LAB (SOLVER) -->
+        <div id="view-solver" class="calc-view hidden">
+          <div class="tool-subtabs tool-subtabs-5" role="tablist" aria-label="Math Lab Modules">
+            <button class="subtab active" data-lab="calculus" type="button">Calculus</button>
+            <button class="subtab" data-lab="equations" type="button">Equations</button>
+            <button class="subtab" data-lab="matrix" type="button">Matrices</button>
+            <button class="subtab" data-lab="stats" type="button">Stats</button>
+            <button class="subtab" data-lab="complex" type="button">Complex &amp; NT</button>
+          </div>
+
+          <!-- Calculus -->
+          <div id="lab-calculus" class="tool-pane">
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="calc-op">Operation</label>
+                <select id="calc-op">
+                  <option value="derivative">Derivative f'(x₀) &amp; f''(x₀)</option>
+                  <option value="integral">Definite Integral ∫ f(x) dx</option>
+                  <option value="limit">Limit lim(x → x₀) f(x)</option>
+                  <option value="sum">Summation Σ f(k)</option>
+                  <option value="product">Product Π f(k)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="calc-expr">Expression f(x)</label>
+                <input id="calc-expr" type="text" value="x^3 - 2*x + 1" />
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-row" id="calc-x-wrap"><label for="calc-x">Point x₀</label><input id="calc-x"
+                  type="number" step="any" value="2" /></div>
+              <div class="form-row hidden" id="calc-a-wrap"><label for="calc-a">Lower Bound (a)</label><input
+                  id="calc-a" type="number" step="any" value="0" /></div>
+              <div class="form-row hidden" id="calc-b-wrap"><label for="calc-b">Upper Bound (b)</label><input
+                  id="calc-b" type="number" step="any" value="3" /></div>
+              <div class="form-row"><label for="calc-angle">Angles</label><select id="calc-angle">
+                  <option value="RAD">RAD</option>
+                  <option value="DEG">DEG</option>
+                </select></div>
+              <div class="form-row btn-align-end"><button id="btn-run-calculus" class="btn-primary"
+                  type="button">Compute</button></div>
+            </div>
+            <div id="calc-output" class="lab-output"></div>
+            <div id="calc-chart-wrap" class="svg-chart-wrap hidden"></div>
+            <div id="calc-error" class="error-text hidden"></div>
+          </div>
+
+          <!-- Equations -->
+          <div id="lab-equations" class="tool-pane hidden">
+            <div class="word-sizes" id="eq-type-bar">
+              <button class="chip-select active" data-eqmode="quadratic" type="button">Quadratic</button>
+              <button class="chip-select" data-eqmode="cubic" type="button">Cubic</button>
+              <button class="chip-select" data-eqmode="linear2" type="button">2×2 System</button>
+              <button class="chip-select" data-eqmode="linear3" type="button">3×3 System</button>
+              <button class="chip-select" data-eqmode="root_find" type="button">f(x) = 0</button>
+            </div>
+
+            <div id="eq-inputs-quadratic" class="eq-group">
+              <p class="eq-formula">ax² + bx + c = 0</p>
+              <div class="form-grid-3">
+                <label class="form-row"><span>a</span><input id="q-a" type="number" step="any" value="1" /></label>
+                <label class="form-row"><span>b</span><input id="q-b" type="number" step="any" value="-5" /></label>
+                <label class="form-row"><span>c</span><input id="q-c" type="number" step="any" value="6" /></label>
+              </div>
+            </div>
+
+            <div id="eq-inputs-cubic" class="eq-group hidden">
+              <p class="eq-formula">ax³ + bx² + cx + d = 0</p>
+              <div class="form-grid-4">
+                <label class="form-row"><span>a</span><input id="c-a" type="number" step="any" value="1" /></label>
+                <label class="form-row"><span>b</span><input id="c-b" type="number" step="any" value="-6" /></label>
+                <label class="form-row"><span>c</span><input id="c-c" type="number" step="any" value="11" /></label>
+                <label class="form-row"><span>d</span><input id="c-d" type="number" step="any" value="-6" /></label>
+              </div>
+            </div>
+
+            <div id="eq-inputs-linear2" class="eq-group hidden">
+              <p class="eq-formula">a₁x + b₁y = c₁</p>
+              <div class="sys-grid sys-2">
+                <input id="l2-00" type="number" step="any" value="2" /><span>x +</span>
+                <input id="l2-01" type="number" step="any" value="3" /><span>y =</span>
+                <input id="l2-b0" type="number" step="any" value="13" />
+                <input id="l2-10" type="number" step="any" value="5" /><span>x +</span>
+                <input id="l2-11" type="number" step="any" value="-1" /><span>y =</span>
+                <input id="l2-b1" type="number" step="any" value="7" />
+              </div>
+            </div>
+
+            <div id="eq-inputs-linear3" class="eq-group hidden">
+              <p class="eq-formula">Solve 3×3 Linear System (A · x = b)</p>
+              <div id="sys3-grid" class="sys-grid sys-3"></div>
+            </div>
+
+            <div id="eq-inputs-root_find" class="eq-group hidden">
+              <p class="eq-formula">Find all real roots of f(x) = 0 on [a, b]</p>
+              <div class="form-grid-3">
+                <label class="form-row"><span>f(x)</span><input id="rf-expr" type="text" value="cos(x) - x" /></label>
+                <label class="form-row"><span>a</span><input id="rf-a" type="number" step="any" value="-5" /></label>
+                <label class="form-row"><span>b</span><input id="rf-b" type="number" step="any" value="5" /></label>
+              </div>
+            </div>
+
+            <button id="btn-solve-eq" class="btn-primary" type="button">Solve Equation</button>
+            <div id="eq-output" class="lab-output"></div>
+            <div id="eq-error" class="error-text hidden"></div>
+          </div>
+
+          <!-- Matrices -->
+          <div id="lab-matrix" class="tool-pane hidden">
+            <div class="matrix-toolbar">
+              <div class="word-sizes" id="mat-size-bar">
+                <button class="chip-select active" data-msize="2" type="button">2×2</button>
+                <button class="chip-select" data-msize="3" type="button">3×3</button>
+                <button class="chip-select" data-msize="4" type="button">4×4</button>
+              </div>
+              <div class="matrix-presets">
+                <button class="mini-btn" id="mat-fill-id" type="button">Identity</button>
+                <button class="mini-btn" id="mat-fill-rand" type="button">Random</button>
+                <button class="mini-btn" id="mat-clear" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="matrix-pair">
+              <div class="matrix-box"><span class="mat-label">Matrix A</span>
+                <div id="matrix-a-grid" class="matrix-grid"></div>
+              </div>
+              <div class="matrix-box"><span class="mat-label">Matrix B</span>
+                <div id="matrix-b-grid" class="matrix-grid"></div>
+              </div>
+            </div>
+
+            <div class="matrix-ops-bar">
+              <button class="chip-select" data-mop="add" type="button">A + B</button>
+              <button class="chip-select" data-mop="sub" type="button">A − B</button>
+              <button class="chip-select" data-mop="mul" type="button">A × B</button>
+              <button class="chip-select" data-mop="det" type="button">det(A)</button>
+              <button class="chip-select" data-mop="inverse" type="button">A⁻¹</button>
+              <button class="chip-select" data-mop="transpose" type="button">Aᵀ</button>
+              <button class="chip-select" data-mop="trace" type="button">tr(A)</button>
+              <button class="chip-select" data-mop="rref" type="button">RREF(A)</button>
+            </div>
+            <div id="matrix-output" class="lab-output"></div>
+            <div id="matrix-error" class="error-text hidden"></div>
+          </div>
+
+          <!-- Statistics -->
+          <div id="lab-stats" class="tool-pane hidden">
+            <div class="matrix-toolbar">
+              <div class="word-sizes" id="stats-mode-bar">
+                <button class="chip-select active" data-smode="descriptive" type="button">Descriptive Stats</button>
+                <button class="chip-select" data-smode="regression" type="button">Linear Regression</button>
+              </div>
+              <button class="mini-btn" id="stats-sample-btn" type="button">Load Sample</button>
+            </div>
+            <div class="form-row">
+              <label for="stats-input" id="stats-label">Dataset (comma, space, or newline separated)</label>
+              <textarea id="stats-input" rows="3">12, 15, 18, 22, 22, 25, 29, 31, 35, 42</textarea>
+            </div>
+            <button id="btn-run-stats" class="btn-primary" type="button">Analyze Data</button>
+            <div id="stats-output" class="lab-output"></div>
+            <div id="stats-chart-wrap" class="svg-chart-wrap hidden"></div>
+            <div id="stats-error" class="error-text hidden"></div>
+          </div>
+
+          <!-- Complex & Number Theory -->
+          <div id="lab-complex" class="tool-pane hidden">
+            <div class="split-2">
+              <div class="sub-card">
+                <h4>Complex Numbers (a + bi)</h4>
+                <div class="complex-row">
+                  <span class="c-tag">z₁</span>
+                  <input id="cx-re1" type="number" step="any" value="3" />
+                  <span>+</span>
+                  <input id="cx-im1" type="number" step="any" value="4" />
+                  <span>i</span>
+                </div>
+                <div class="complex-row">
+                  <span class="c-tag">z₂</span>
+                  <input id="cx-re2" type="number" step="any" value="1" />
+                  <span>+</span>
+                  <input id="cx-im2" type="number" step="any" value="-2" />
+                  <span>i</span>
+                </div>
+                <div class="mini-op-grid">
+                  <button class="chip-select" data-cxop="add" type="button">z₁+z₂</button>
+                  <button class="chip-select" data-cxop="sub" type="button">z₁−z₂</button>
+                  <button class="chip-select" data-cxop="mul" type="button">z₁·z₂</button>
+                  <button class="chip-select" data-cxop="div" type="button">z₁/z₂</button>
+                  <button class="chip-select" data-cxop="conj" type="button">z₁*</button>
+                  <button class="chip-select" data-cxop="sqrt" type="button">√z₁</button>
+                  <button class="chip-select" data-cxop="pow" type="button">z₁²</button>
+                  <button class="chip-select" data-cxop="exp" type="button">e^z₁</button>
+                </div>
+                <div id="cx-output" class="lab-output"></div>
+                <div id="cx-polar-svg" class="svg-chart-wrap hidden"></div>
+              </div>
+
+              <div class="sub-card">
+                <h4>Number Theory</h4>
+                <div class="form-grid-2">
+                  <label class="form-row"><span>Integer n</span><input id="nt-n" type="number" value="360" /></label>
+                  <label class="form-row"><span>Optional m (GCD/LCM)</span><input id="nt-m" type="number"
+                      value="48" /></label>
+                </div>
+                <button id="btn-run-nt" class="btn-primary" type="button">Analyze Integer</button>
+                <div id="nt-output" class="lab-output"></div>
+              </div>
+            </div>
+            <div id="cx-error" class="error-text hidden"></div>
+          </div>
+        </div>
+
+        <!-- 4. PROGRAMMER VIEW -->
+        <div id="view-programmer" class="calc-view hidden">
+          <div class="prog-header">
+            <div class="word-sizes" role="group" aria-label="Word size">
+              <button class="chip-select" data-word="8" type="button">BYTE</button>
+              <button class="chip-select" data-word="16" type="button">WORD</button>
+              <button class="chip-select active" data-word="32" type="button">DWORD</button>
+              <button class="chip-select" data-word="64" type="button">QWORD</button>
+            </div>
+            <span id="prog-pending-op" class="prog-pending"></span>
+          </div>
+
+          <div class="display-well prog-display">
+            <div id="prog-main-val" class="result-line">0</div>
+            <div id="prog-error" class="error-text hidden"></div>
+          </div>
+
+          <div class="base-rows" aria-label="Number base representations">
+            <button class="base-row" data-base="HEX" type="button"><span class="base-tag">HEX</span><span
+                class="base-val" id="base-hex">0</span></button>
+            <button class="base-row active" data-base="DEC" type="button"><span class="base-tag">DEC</span><span
+                class="base-val" id="base-dec">0</span></button>
+            <button class="base-row" data-base="OCT" type="button"><span class="base-tag">OCT</span><span
+                class="base-val" id="base-oct">0</span></button>
+            <button class="base-row" data-base="BIN" type="button"><span class="base-tag">BIN</span><span
+                class="base-val base-val-bin" id="base-bin">0</span></button>
+          </div>
+
+          <div class="bit-toggle-wrap">
+            <div class="bit-header"><span>Interactive Bit Register</span><span id="bit-range-label">Bits 31–0 (click to
+                flip)</span></div>
+            <div id="bit-grid" class="bit-grid"></div>
+          </div>
+
+          <div class="prog-ops">
+            <button class="key key-fn prog-op" data-pop="AND" type="button">AND</button>
+            <button class="key key-fn prog-op" data-pop="OR" type="button">OR</button>
+            <button class="key key-fn prog-op" data-pop="XOR" type="button">XOR</button>
+            <button class="key key-fn prog-op" data-pop="NOT" type="button">NOT</button>
+            <button class="key key-fn prog-op" data-pop="SHL" type="button">&lt;&lt;</button>
+            <button class="key key-fn prog-op" data-pop="SHR" type="button">&gt;&gt;</button>
+          </div>
+
+          <div class="prog-keypad">
+            <button class="key key-num prog-digit" data-pdigit="A" type="button">A</button>
+            <button class="key key-num prog-digit" data-pdigit="B" type="button">B</button>
+            <button class="key key-util" data-paction="clear" type="button">AC</button>
+            <button class="key key-util" data-paction="back" type="button">⌫</button>
+            <button class="key key-op prog-op" data-pop="DIV" type="button">÷</button>
+
+            <button class="key key-num prog-digit" data-pdigit="C" type="button">C</button>
+            <button class="key key-num prog-digit" data-pdigit="7" type="button">7</button>
+            <button class="key key-num prog-digit" data-pdigit="8" type="button">8</button>
+            <button class="key key-num prog-digit" data-pdigit="9" type="button">9</button>
+            <button class="key key-op prog-op" data-pop="MUL" type="button">×</button>
+
+            <button class="key key-num prog-digit" data-pdigit="D" type="button">D</button>
+            <button class="key key-num prog-digit" data-pdigit="4" type="button">4</button>
+            <button class="key key-num prog-digit" data-pdigit="5" type="button">5</button>
+            <button class="key key-num prog-digit" data-pdigit="6" type="button">6</button>
+            <button class="key key-op prog-op" data-pop="SUB" type="button">−</button>
+
+            <button class="key key-num prog-digit" data-pdigit="E" type="button">E</button>
+            <button class="key key-num prog-digit" data-pdigit="1" type="button">1</button>
+            <button class="key key-num prog-digit" data-pdigit="2" type="button">2</button>
+            <button class="key key-num prog-digit" data-pdigit="3" type="button">3</button>
+            <button class="key key-op prog-op" data-pop="ADD" type="button">+</button>
+
+            <button class="key key-num prog-digit" data-pdigit="F" type="button">F</button>
+            <button class="key key-fn prog-op" data-pop="NEG" type="button">±</button>
+            <button class="key key-num prog-digit" data-pdigit="0" type="button">0</button>
+            <button class="key key-fn prog-op" data-pop="MOD" type="button">%</button>
+            <button class="key key-eq" data-paction="eq" type="button">=</button>
+          </div>
+        </div>
+
+        <!-- 5. CONVERTER & FINANCE TOOLS -->
+        <div id="view-converter" class="calc-view hidden">
+          <div class="tool-subtabs tool-subtabs-5" role="tablist" aria-label="Tool categories">
+            <button class="subtab active" data-tool="units" type="button">Units</button>
+            <button class="subtab" data-tool="loan" type="button">Loan / EMI</button>
+            <button class="subtab" data-tool="compound" type="button">Compound</button>
+            <button class="subtab" data-tool="tip" type="button">Tip &amp; Split</button>
+            <button class="subtab" data-tool="percent" type="button">% &amp; Date</button>
+          </div>
+
+          <div id="tool-units" class="tool-pane">
+            <div class="form-row">
+              <label for="conv-category">Category (12 physical &amp; digital systems)</label>
+              <select id="conv-category">
+                <option value="length">Length</option>
+                <option value="mass">Mass / Weight</option>
+                <option value="temperature">Temperature</option>
+                <option value="area">Area</option>
+                <option value="volume">Volume</option>
+                <option value="speed">Speed</option>
+                <option value="pressure">Pressure</option>
+                <option value="energy">Energy</option>
+                <option value="power">Power</option>
+                <option value="time">Time</option>
+                <option value="data">Data Storage</option>
+                <option value="angle">Angle</option>
+              </select>
+            </div>
+            <div class="conv-grid">
+              <div class="conv-box"><label for="conv-input">From</label><input id="conv-input" type="number" step="any"
+                  value="1" /><select id="conv-from"></select></div>
+              <button id="btn-conv-swap" class="swap-btn" type="button" title="Swap units">⇄</button>
+              <div class="conv-box"><label for="conv-output">To</label><input id="conv-output" type="text" readonly
+                  value="0" /><select id="conv-to"></select></div>
+            </div>
+            <div id="conv-error" class="error-text hidden"></div>
+            <div class="tool-footer-actions"><button id="btn-send-conv" class="btn-secondary" type="button">Use Result
+                in Calculator</button></div>
+          </div>
+
+          <div id="tool-loan" class="tool-pane hidden">
+            <div class="form-grid-3">
+              <div class="form-row"><label for="loan-principal">Principal</label><input id="loan-principal"
+                  type="number" min="1" step="any" value="25000" /></div>
+              <div class="form-row"><label for="loan-rate">Annual Rate (%)</label><input id="loan-rate" type="number"
+                  min="0" step="0.01" value="6.5" /></div>
+              <div class="form-row"><label for="loan-years">Term (Years)</label><input id="loan-years" type="number"
+                  min="0.1" step="0.5" value="5" /></div>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card kpi-highlight"><span class="kpi-label">Monthly Payment</span><span class="kpi-value"
+                  id="loan-monthly">—</span></div>
+              <div class="kpi-card"><span class="kpi-label">Total Interest</span><span class="kpi-value"
+                  id="loan-interest">—</span></div>
+              <div class="kpi-card"><span class="kpi-label">Total Paid</span><span class="kpi-value"
+                  id="loan-total">—</span></div>
+            </div>
+            <div id="loan-error" class="error-text hidden"></div>
+          </div>
+
+          <div id="tool-compound" class="tool-pane hidden">
+            <div class="form-grid-2">
+              <div class="form-row"><label for="comp-principal">Initial Principal</label><input id="comp-principal"
+                  type="number" min="0" step="any" value="10000" /></div>
+              <div class="form-row"><label for="comp-monthly">Monthly Contribution</label><input id="comp-monthly"
+                  type="number" min="0" step="any" value="250" /></div>
+              <div class="form-row"><label for="comp-rate">Annual Return (%)</label><input id="comp-rate" type="number"
+                  min="0" step="0.1" value="7" /></div>
+              <div class="form-row"><label for="comp-years">Years</label><input id="comp-years" type="number" min="1"
+                  step="1" value="10" /></div>
+            </div>
+            <div class="form-row">
+              <label for="comp-freq">Compounding Frequency</label>
+              <select id="comp-freq">
+                <option value="1">Annually (1/yr)</option>
+                <option value="4">Quarterly (4/yr)</option>
+                <option value="12" selected>Monthly (12/yr)</option>
+                <option value="365">Daily (365/yr)</option>
+              </select>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card kpi-highlight"><span class="kpi-label">Final Balance</span><span class="kpi-value"
+                  id="comp-balance">—</span></div>
+              <div class="kpi-card"><span class="kpi-label">Contributions</span><span class="kpi-value"
+                  id="comp-contrib">—</span></div>
+              <div class="kpi-card"><span class="kpi-label">Interest Earned</span><span class="kpi-value"
+                  id="comp-interest">—</span></div>
+            </div>
+            <div id="comp-error" class="error-text hidden"></div>
+          </div>
+
+          <div id="tool-tip" class="tool-pane hidden">
+            <div class="form-grid-3">
+              <div class="form-row"><label for="tip-bill">Bill Amount</label><input id="tip-bill" type="number" min="0"
+                  step="0.01" value="84.50" /></div>
+              <div class="form-row"><label for="tip-pct">Tip (%)</label><input id="tip-pct" type="number" min="0"
+                  step="0.5" value="18" /></div>
+              <div class="form-row"><label for="tip-people">People</label><input id="tip-people" type="number" min="1"
+                  step="1" value="2" /></div>
+            </div>
+            <div class="quick-tips">
+              <button class="chip-select" data-tip="10" type="button">10%</button>
+              <button class="chip-select" data-tip="15" type="button">15%</button>
+              <button class="chip-select active" data-tip="18" type="button">18%</button>
+              <button class="chip-select" data-tip="20" type="button">20%</button>
+              <button class="chip-select" data-tip="25" type="button">25%</button>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card kpi-highlight"><span class="kpi-label">Total / Person</span><span class="kpi-value"
+                  id="tip-per-person">—</span></div>
+              <div class="kpi-card"><span class="kpi-label">Tip Total</span><span class="kpi-value"
+                  id="tip-amount">—</span></div>
+              <div class="kpi-card"><span class="kpi-label">Grand Total</span><span class="kpi-value"
+                  id="tip-total">—</span></div>
+            </div>
+            <div id="tip-error" class="error-text hidden"></div>
+          </div>
+
+          <div id="tool-percent" class="tool-pane hidden">
+            <div class="sub-card">
+              <h4>Percentage Change &amp; Ratio</h4>
+              <div class="form-grid-2">
+                <label class="form-row"><span>Original Value</span><input id="pct-from" type="number" step="any"
+                    value="120" /></label>
+                <label class="form-row"><span>New Value</span><input id="pct-to" type="number" step="any"
+                    value="156" /></label>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-card kpi-highlight"><span class="kpi-label">% Change</span><span class="kpi-value"
+                    id="pct-change">+30%</span></div>
+                <div class="kpi-card"><span class="kpi-label">Difference</span><span class="kpi-value"
+                    id="pct-diff">+36</span></div>
+                <div class="kpi-card"><span class="kpi-label">Ratio</span><span class="kpi-value"
+                    id="pct-ratio">1.3×</span></div>
+              </div>
+            </div>
+            <div class="sub-card">
+              <h4>Date Difference</h4>
+              <div class="form-grid-2">
+                <label class="form-row"><span>Start Date</span><input id="date-start" type="date" /></label>
+                <label class="form-row"><span>End Date</span><input id="date-end" type="date" /></label>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-card kpi-highlight"><span class="kpi-label">Total Days</span><span class="kpi-value"
+                    id="date-days">—</span></div>
+                <div class="kpi-card"><span class="kpi-label">Weeks</span><span class="kpi-value"
+                    id="date-weeks">—</span></div>
+                <div class="kpi-card"><span class="kpi-label">Hours</span><span class="kpi-value"
+                    id="date-hours">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Tape -->
+      <aside id="history-panel" class="history-card glass-panel" aria-label="Calculation History">
+        <div class="history-header">
+          <div class="history-title">
+            <h2>History Tape</h2><span id="history-count" class="badge">0</span>
+          </div>
+          <div class="history-header-actions">
+            <button id="btn-export-csv" class="mini-btn" type="button" title="Export CSV">CSV</button>
+            <button id="btn-export-json" class="mini-btn" type="button" title="Export JSON">JSON</button>
+            <button id="btn-clear-history" class="mini-btn danger-hover" type="button"
+              title="Clear unpinned">Clear</button>
+          </div>
+        </div>
+        <div class="history-search">
+          <input id="history-search" type="search" placeholder="Filter expressions…" aria-label="Search history" />
+          <button id="btn-filter-pinned" class="chip-select" type="button" title="Pinned only">★</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">No calculations yet.<br /><span>Press <code>=</code> or <code>Enter</code> to record
+              your tape.</span></li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <button id="status-health-btn" class="status-pill" type="button">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Checking API…</span>
+      </button>
+      <div class="status-right">
+        <span>Decimal60 + Graph + Math Lab</span>
+        <span>•</span>
+        <span class="status-hint">Press <code>?</code> for shortcuts</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="diag-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="diag-title">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 id="diag-title">System Diagnostics &amp; Shortcuts</h3>
+        <button id="btn-close-diag" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="diag-grid">
+          <div class="diag-item"><span>Service</span><strong id="diag-service">—</strong></div>
+          <div class="diag-item"><span>Database</span><strong id="diag-db">—</strong></div>
+          <div class="diag-item"><span>Uptime</span><strong id="diag-uptime">—</strong></div>
+          <div class="diag-item"><span>Evaluations</span><strong id="diag-evals">—</strong></div>
+          <div class="diag-item"><span>Avg Latency</span><strong id="diag-latency">—</strong></div>
+          <div class="diag-item"><span>Errors</span><strong id="diag-errors">—</strong></div>
+        </div>
+        <div class="self-test-row">
+          <button id="btn-self-test" class="btn-primary" type="button">Run Precision Self-Test</button>
+          <span id="self-test-summary" class="self-test-summary"></span>
+        </div>
+        <div id="self-test-results" class="self-test-results hidden"></div>
+        <div class="shortcuts-section">
+          <h4>Keyboard Shortcuts</h4>
+          <div class="shortcut-list">
+            <div><kbd>0–9</kbd> <kbd>.</kbd> <span>Digits &amp; decimal</span></div>
+            <div><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>^</kbd> <span>Operators</span></div>
+            <div><kbd>Enter</kbd> / <kbd>=</kbd> <span>Evaluate expression</span></div>
+            <div><kbd>Backspace</kbd> <span>Delete last char</span></div>
+            <div><kbd>Esc</kbd> <span>Clear All (AC)</span></div>
+            <div><kbd>(</kbd> <kbd>)</kbd> <kbd>!</kbd> <kbd>%</kbd> <span>Parens, fact, %</span></div>
+            <div><kbd>Ctrl+V</kbd> <span>Paste expression</span></div>
+            <div><kbd>?</kbd> <span>Diagnostics panel</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="history-backdrop" class="history-backdrop hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
